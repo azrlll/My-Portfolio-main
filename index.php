@@ -128,7 +128,7 @@ require __DIR__ . '/includes/header.php';
                 <div class="section-header">
                     <span class="section-eyebrow">02 / PROJECTS</span>
                     <h2 class="section-title" id="projectsHeading">Projects &amp; Builds</h2>
-                    <p class="section-subtitle">A collection of websites I've built, Arduino circuits I've wired, and projects I've worked on.</p>
+                    <p class="section-subtitle">A collection of websites and web pages I've built and worked on.</p>
                 </div>
 
                 <!-- Cinematic 3D Coverflow Gallery -->
@@ -136,7 +136,7 @@ require __DIR__ . '/includes/header.php';
                     <div class="coverflow-controls-top">
                         <div class="coverflow-meta">
                             <span class="coverflow-label">PROJECT SPOTLIGHT</span>
-                            <span class="coverflow-counter" id="coverflowCounter" aria-live="polite">01 / 10</span>
+                            <span class="coverflow-counter" id="coverflowCounter" aria-live="polite">01 / 04</span>
                         </div>
                         <div class="coverflow-nav-buttons" role="group" aria-label="Gallery navigation controls">
                             <button type="button" class="coverflow-btn coverflow-btn-prev" id="coverflowPrevBtn" aria-label="Previous project">
