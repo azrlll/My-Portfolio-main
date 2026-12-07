@@ -1,0 +1,11 @@
+# Private local credentials & environment files
+config/admin.local.php
+config/env.local.php
+portfolio_admin_config.php
+portfolio_env.php
+.env
+.env.*
+
+# Runtime & scratch files
+config/.live_viewers.json
+scratch/

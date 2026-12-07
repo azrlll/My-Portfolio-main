@@ -39,6 +39,38 @@ jobs:
           EOF
           echo "Generated version metadata for commit $SHORT_SHA ($DEPLOY_TIME)"
 
+      - name: Generate admin credentials config from GitHub Secrets
+        env:
+          ADMIN_USERNAME: ${{ secrets.ADMIN_USERNAME }}
+          ADMIN_PASSWORD_HASH: ${{ secrets.ADMIN_PASSWORD_HASH }}
+        run: |
+          if [ -n "$ADMIN_USERNAME" ] && [ -n "$ADMIN_PASSWORD_HASH" ]; then
+            python3 - <<'PYEOF'
+          import os
+          def php_str(s):
+              return "'" + s.replace("\\", "\\\\").replace("'", "\\'") + "'"
+          user = os.environ["ADMIN_USERNAME"]
+          pw_hash = os.environ["ADMIN_PASSWORD_HASH"]
+          content = (
+              "<?php\n"
+              "declare(strict_types=1);\n\n"
+              "if (basename($_SERVER['PHP_SELF'] ?? '') === basename(__FILE__)) {\n"
+              "    http_response_code(403);\n"
+              "    exit('Forbidden');\n"
+              "}\n\n"
+              "return [\n"
+              f"    'ADMIN_USERNAME' => {php_str(user)},\n"
+              f"    'ADMIN_PASSWORD_HASH' => {php_str(pw_hash)},\n"
+              "];\n"
+          )
+          with open("config/admin.local.php", "w", encoding="utf-8") as f:
+              f.write(content)
+          PYEOF
+            echo "Generated config/admin.local.php from GitHub Secrets"
+          else
+            echo "ADMIN_USERNAME / ADMIN_PASSWORD_HASH secrets not set; skipping admin.local.php generation"
+          fi
+
       - name: Deploy website via FTP to /htdocs/ (Primary Document Root)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
