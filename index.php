@@ -136,7 +136,7 @@ require __DIR__ . '/includes/header.php';
                     <div class="coverflow-controls-top">
                         <div class="coverflow-meta">
                             <span class="coverflow-label">PROJECT SPOTLIGHT</span>
-                            <span class="coverflow-counter" id="coverflowCounter" aria-live="polite">01 / 04</span>
+                            <span class="coverflow-counter" id="coverflowCounter" aria-live="polite">01 / 07</span>
                         </div>
                         <div class="coverflow-nav-buttons" role="group" aria-label="Gallery navigation controls">
                             <button type="button" class="coverflow-btn coverflow-btn-prev" id="coverflowPrevBtn" aria-label="Previous project">

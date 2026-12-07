@@ -64,7 +64,7 @@ const PROJECTS_DATA = [
         description: "A digital invitation website I created for an 18th birthday celebration. It features a royal green and gold theme, an envelope that visitors can open on screen, and sections showing the event details, photo gallery, and schedule.",
         tags: ["Digital Invitation", "Web Design", "HTML & CSS", "Responsive"],
         image: "image/project-jennina-18th-birthday.png",
-        githubUrl: "",
+        githubUrl: "https://github.com/azrlll/Jennina_Debut_Website",
         liveUrl: ""
     },
     {
@@ -79,6 +79,39 @@ const PROJECTS_DATA = [
         liveUrl: ""
     },
     {
+        id: "drivesphere-updated",
+        title: "DriveSphere — Vehicle Rental & Fleet Network",
+        category: "Full-Stack Web Application",
+        featured: true,
+        description: "A vehicle rental web app I built with PHP and MySQL for browsing cars, checking availability, and booking self-drive or with-driver trips. It includes user login and registration, booking confirmation, rental terms, and an admin panel.",
+        tags: ["PHP", "MySQL", "HTML & CSS", "JavaScript"],
+        image: "image/project-drivesphere.png",
+        githubUrl: "https://github.com/azrlll/drivesphere_updated",
+        liveUrl: "https://drivesphere.free.nf/"
+    },
+    {
+        id: "apexdrive-vehicle-rental",
+        title: "ApexDrive — Vehicle Rental & Fleet System",
+        category: "Web Application / Fleet Management",
+        featured: false,
+        description: "A dark-themed vehicle rental and fleet management website built with PHP, MySQL, HTML, CSS, and JavaScript. Visitors can browse vehicles by category, filter pickup dates, sign in, and submit bookings.",
+        tags: ["PHP", "MySQL", "JavaScript", "Dark UI"],
+        image: "image/project-apexdrive-fleet.png",
+        githubUrl: "https://github.com/azrlll/vehicle_rental",
+        liveUrl: ""
+    },
+    {
+        id: "drivesphere-rental-test",
+        title: "DriveSphere — Static Rental UI Prototype",
+        category: "Frontend Web Design",
+        featured: false,
+        description: "An earlier static HTML and CSS version of DriveSphere that I built to design the homepage, quick reserve form, fleet pages, login screens, and customer views before connecting it to PHP and MySQL.",
+        tags: ["HTML", "CSS", "JavaScript", "UI Prototype"],
+        image: "image/project-drivesphere-prototype.png",
+        githubUrl: "https://github.com/azrlll/rental_test",
+        liveUrl: ""
+    },
+    {
         id: "halcyon-home",
         title: "Halcyon Home — Furniture Website",
         category: "Furniture Website",
@@ -86,7 +119,7 @@ const PROJECTS_DATA = [
         description: "A clean furniture website layout where visitors can browse different types of home furniture by category. Building this helped me practice organizing page structures and making product cards look neat and readable on both phones and computers.",
         tags: ["Furniture Website", "Web Design", "Layout Structure", "UI/UX"],
         image: "image/project-halcyon-home-furniture.png",
-        githubUrl: "",
+        githubUrl: "https://github.com/azrlll/E-COMMERCE-HALCYON",
         liveUrl: ""
     },
     {
@@ -98,7 +131,7 @@ const PROJECTS_DATA = [
         tags: ["HTML", "CSS", "JavaScript"],
         technologies: ["HTML", "CSS", "JavaScript"],
         image: "image/project-old-portfolio.png",
-        githubUrl: "",
+        githubUrl: "https://github.com/azrlll/My-Portfolio",
         liveUrl: ""
     }
 ];

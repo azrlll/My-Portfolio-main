@@ -522,7 +522,7 @@
             actionsHtml += `
                 <a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="project-btn">
                     ${ICONS.external}
-                    <span>Live Demo</span>
+                    <span>View Page</span>
                 </a>
             `;
         }
@@ -680,6 +680,24 @@
 
                 if (actionsEl) {
                     let actionsHtml = "";
+                    const hasLiveUrl = Boolean(project.liveUrl && project.liveUrl.trim() !== "");
+
+                    if (hasLiveUrl) {
+                        actionsHtml += `
+                            <a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary spotlight-btn">
+                                ${ICONS.external}
+                                <span>View Page</span>
+                            </a>
+                        `;
+                    }
+
+                    actionsHtml += `
+                        <button type="button" class="btn ${hasLiveUrl ? "btn-secondary" : "btn-primary"} spotlight-btn js-spotlight-inspect">
+                            ${ICONS.eye}
+                            <span>${project.image ? "View Screenshot" : "Inspect Details"}</span>
+                        </button>
+                    `;
+
                     if (project.githubUrl && project.githubUrl.trim() !== "") {
                         actionsHtml += `
                             <a href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary spotlight-btn">
@@ -688,20 +706,7 @@
                             </a>
                         `;
                     }
-                    if (project.liveUrl && project.liveUrl.trim() !== "") {
-                        actionsHtml += `
-                            <a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary spotlight-btn">
-                                ${ICONS.external}
-                                <span>Live Demo</span>
-                            </a>
-                        `;
-                    }
-                    actionsHtml += `
-                        <button type="button" class="btn btn-primary spotlight-btn js-spotlight-inspect">
-                            ${ICONS.eye}
-                            <span>${project.image ? "View Full Screenshot" : "Inspect System Details"}</span>
-                        </button>
-                    `;
+
                     actionsEl.innerHTML = actionsHtml;
 
                     const inspectBtn = actionsEl.querySelector(".js-spotlight-inspect");
