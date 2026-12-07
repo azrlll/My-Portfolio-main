@@ -64,7 +64,7 @@ const PROJECTS_DATA = [
         description: "A digital invitation website I created for an 18th birthday celebration. It features a royal green and gold theme, an envelope that visitors can open on screen, and sections showing the event details, photo gallery, and schedule.",
         tags: ["Digital Invitation", "Web Design", "HTML & CSS", "Responsive"],
         image: "image/project-jennina-18th-birthday.png",
-        githubUrl: "https://github.com/azrlll/Jennina_Debut_Website",
+        githubUrl: "",
         liveUrl: ""
     },
     {
