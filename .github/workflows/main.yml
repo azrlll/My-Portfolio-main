@@ -58,9 +58,14 @@ jobs:
           if ($hash === "" && $plain !== "") {
               $hash = password_hash($plain, PASSWORD_DEFAULT);
               echo "Hashed ADMIN_PASSWORD secret for config/admin.local.php\n";
-          } elseif ($hash !== "" && !preg_match("/^\$(2y|2a|2b|argon2)/", $hash)) {
-              $hash = password_hash($hash, PASSWORD_DEFAULT);
-              echo "Detected non-hashed value in ADMIN_PASSWORD_HASH; hashed automatically.\n";
+          } elseif ($hash !== "") {
+              $info = password_get_info($hash);
+              if (empty($info["algo"])) {
+                  $hash = password_hash($hash, PASSWORD_DEFAULT);
+                  echo "Detected plain-text value in ADMIN_PASSWORD_HASH; hashed automatically.\n";
+              } else {
+                  echo "Using pre-hashed ADMIN_PASSWORD_HASH (" . $info["algoName"] . ").\n";
+              }
           }
 
           if ($hash === "") {
