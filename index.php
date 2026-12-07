@@ -27,7 +27,7 @@ require __DIR__ . '/includes/header.php';
                             </h1>
 
                             <p class="hero-description" id="heroIntro">
-                                I'm an IT student who enjoys working with computers, especially hardware. I also love building websites, exploring new ideas, and learning how technology works. I enjoy solving problems, trying different approaches, and turning my ideas into real projects. I'm always looking for ways to improve my skills, whether it's through hands-on experience or exploring new tools like AI.
+                                I'm an IT student who's kinda passionate about computer hardware and web development. Mostly, I learn best by building things, breaking them on accident, and figuring out how to fix them.
                             </p>
 
                             <div class="hero-actions">
