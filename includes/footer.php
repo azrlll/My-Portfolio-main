@@ -95,7 +95,7 @@ $includePlaygroundScripts = $includePlaygroundScripts ?? true;
                     </div>
                 </div>
                 <p class="invitation-promo-desc">
-                    Planning a birthday, wedding, debut, or special celebration? I can build a custom invitation website for you with background music, photo galleries, RSVP forms, countdown timers, and location maps so your guests have an easy, memorable way to see all the details.
+                    Planning a birthday, wedding, debut, or special celebration? I can build a custom invitation website for you with background music, photo galleries, RSVP forms, countdown timers, location maps, and a QR code seat finder so your guests have an easy, memorable way to find all the details and their seats.
                 </p>
                 <div class="invitation-promo-feature-tags" aria-label="Available invitation features">
                     <span class="tag-pill">
@@ -142,6 +142,23 @@ $includePlaygroundScripts = $includePlaygroundScripts ?? true;
                             <circle cx="12" cy="10" r="3"></circle>
                         </svg>
                         <span>Maps</span>
+                    </span>
+                    <span class="tag-pill">
+                        <svg class="chip-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect width="5" height="5" x="3" y="3" rx="1"></rect>
+                            <rect width="5" height="5" x="16" y="3" rx="1"></rect>
+                            <rect width="5" height="5" x="3" y="16" rx="1"></rect>
+                            <path d="M21 16h-3a2 2 0 0 0-2 2v3"></path>
+                            <path d="M21 21v.01"></path>
+                            <path d="M12 7v3a2 2 0 0 1-2 2H7"></path>
+                            <path d="M3 12h.01"></path>
+                            <path d="M12 3h.01"></path>
+                            <path d="M12 16v.01"></path>
+                            <path d="M16 12h1"></path>
+                            <path d="M21 12v.01"></path>
+                            <path d="M12 21v-1"></path>
+                        </svg>
+                        <span>QR Seat Finder</span>
                     </span>
                 </div>
                 <div class="invitation-promo-actions">

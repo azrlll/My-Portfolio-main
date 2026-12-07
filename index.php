@@ -193,7 +193,7 @@ require __DIR__ . '/includes/header.php';
 
                         <div class="invitation-features-box">
                             <p class="invitation-features-desc">
-                                We can include <strong>background music</strong>, <strong>animated backgrounds</strong>, <strong>interactive elements</strong>, <strong>photo galleries</strong>, <strong>RSVP forms</strong>, <strong>countdown timers</strong>, <strong>event locations with maps</strong>, <strong>dress-code guides</strong>, and <strong>other custom features</strong> to make your invitation more special, interactive, and memorable.
+                                We can include <strong>background music</strong>, <strong>animated backgrounds</strong>, <strong>interactive elements</strong>, <strong>photo galleries</strong>, <strong>RSVP forms</strong>, <strong>countdown timers</strong>, <strong>event locations with maps</strong>, <strong>QR code seat finders</strong> (so guests can scan a QR code to see their assigned table on a venue seating map), <strong>dress-code guides</strong>, and <strong>other custom features</strong> to make your invitation more special, interactive, and memorable.
                             </p>
                             <div class="invitation-feature-chips" aria-label="Available invitation features">
                                 <span class="invitation-chip">
@@ -249,6 +249,23 @@ require __DIR__ . '/includes/header.php';
                                         <circle cx="12" cy="10" r="3"></circle>
                                     </svg>
                                     <span>Event Locations &amp; Maps</span>
+                                </span>
+                                <span class="invitation-chip">
+                                    <svg class="chip-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect width="5" height="5" x="3" y="3" rx="1"></rect>
+                                        <rect width="5" height="5" x="16" y="3" rx="1"></rect>
+                                        <rect width="5" height="5" x="3" y="16" rx="1"></rect>
+                                        <path d="M21 16h-3a2 2 0 0 0-2 2v3"></path>
+                                        <path d="M21 21v.01"></path>
+                                        <path d="M12 7v3a2 2 0 0 1-2 2H7"></path>
+                                        <path d="M3 12h.01"></path>
+                                        <path d="M12 3h.01"></path>
+                                        <path d="M12 16v.01"></path>
+                                        <path d="M16 12h1"></path>
+                                        <path d="M21 12v.01"></path>
+                                        <path d="M12 21v-1"></path>
+                                    </svg>
+                                    <span>QR Code Seat Finder</span>
                                 </span>
                                 <span class="invitation-chip">
                                     <svg class="chip-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
