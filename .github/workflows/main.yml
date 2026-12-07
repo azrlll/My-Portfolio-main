@@ -43,33 +43,45 @@ jobs:
         env:
           ADMIN_USERNAME: ${{ secrets.ADMIN_USERNAME }}
           ADMIN_PASSWORD_HASH: ${{ secrets.ADMIN_PASSWORD_HASH }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
         run: |
-          if [ -n "$ADMIN_USERNAME" ] && [ -n "$ADMIN_PASSWORD_HASH" ]; then
-            python3 - <<'PYEOF'
-          import os
-          def php_str(s):
-              return "'" + s.replace("\\", "\\\\").replace("'", "\\'") + "'"
-          user = os.environ["ADMIN_USERNAME"]
-          pw_hash = os.environ["ADMIN_PASSWORD_HASH"]
-          content = (
-              "<?php\n"
-              "declare(strict_types=1);\n\n"
-              "if (basename($_SERVER['PHP_SELF'] ?? '') === basename(__FILE__)) {\n"
-              "    http_response_code(403);\n"
-              "    exit('Forbidden');\n"
-              "}\n\n"
-              "return [\n"
-              f"    'ADMIN_USERNAME' => {php_str(user)},\n"
-              f"    'ADMIN_PASSWORD_HASH' => {php_str(pw_hash)},\n"
-              "];\n"
-          )
-          with open("config/admin.local.php", "w", encoding="utf-8") as f:
-              f.write(content)
-          PYEOF
-            echo "Generated config/admin.local.php from GitHub Secrets"
-          else
-            echo "ADMIN_USERNAME / ADMIN_PASSWORD_HASH secrets not set; skipping admin.local.php generation"
-          fi
+          php -r '
+          $user = trim((string)getenv("ADMIN_USERNAME"));
+          $hash = trim((string)getenv("ADMIN_PASSWORD_HASH"));
+          $plain = trim((string)getenv("ADMIN_PASSWORD"));
+
+          if ($user === "") {
+              fwrite(STDERR, "ERROR: GitHub Secret ADMIN_USERNAME is not set or empty.\n");
+              exit(1);
+          }
+
+          if ($hash === "" && $plain !== "") {
+              $hash = password_hash($plain, PASSWORD_DEFAULT);
+              echo "Hashed ADMIN_PASSWORD secret for config/admin.local.php\n";
+          } elseif ($hash !== "" && !preg_match("/^\$(2y|2a|2b|argon2)/", $hash)) {
+              $hash = password_hash($hash, PASSWORD_DEFAULT);
+              echo "Detected non-hashed value in ADMIN_PASSWORD_HASH; hashed automatically.\n";
+          }
+
+          if ($hash === "") {
+              fwrite(STDERR, "ERROR: GitHub Secret ADMIN_PASSWORD_HASH (or ADMIN_PASSWORD) is not set or empty.\n");
+              exit(1);
+          }
+
+          $content = "<?php\n"
+              . "declare(strict_types=1);\n\n"
+              . "if (basename(\$_SERVER[\x27PHP_SELF\x27] ?? \x27\x27) === basename(__FILE__)) {\n"
+              . "    http_response_code(403);\n"
+              . "    exit(\x27Forbidden\x27);\n"
+              . "}\n\n"
+              . "return [\n"
+              . "    \x27ADMIN_USERNAME\x27 => " . var_export($user, true) . ",\n"
+              . "    \x27ADMIN_PASSWORD_HASH\x27 => " . var_export($hash, true) . ",\n"
+              . "];\n";
+
+          file_put_contents("config/admin.local.php", $content);
+          echo "Generated config/admin.local.php successfully.\n";
+          '
 
       - name: Deploy website via FTP to /htdocs/ (Primary Document Root)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
